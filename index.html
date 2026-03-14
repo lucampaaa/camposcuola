@@ -75,9 +75,23 @@ fratelli: document.getElementById("fratelli").value
 })
 })
 
-.then(() => {
-alert("Iscrizione inviata!")
+.then(response => response.text())
+.then(result => {
+
+if(result == "Iscritto"){
+alert("Iscrizione confermata! Hai ottenuto un posto.")
+}
+
+else if(result == "Lista d'attesa"){
+alert("Posti esauriti. Sei stato inserito in lista d'attesa.")
+}
+
+else if(result == "EMAIL_GIA_USATA"){
+alert("Questa email risulta già iscritta.")
+}
+
 document.getElementById("form").reset()
+
 })
 
 })
